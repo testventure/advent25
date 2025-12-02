@@ -9,9 +9,13 @@ for rotation in rotations:
     direction = rotation[0]
     amount = int(rotation[1:])
     if direction == 'R':
-        current_idx = current_idx + amount
+        for tick in range(amount):
+            current_idx += 1
+            if str(current_idx)[-2:] == '00':
+                zero_count += 1
     elif direction == 'L':
-        current_idx = current_idx - amount
-    if str(current_idx)[-2:] == '00':
-        zero_count += 1
+        for tick in range(amount):
+            current_idx -= 1
+            if str(current_idx)[-2:] == '00':
+                zero_count += 1
 print(zero_count)
